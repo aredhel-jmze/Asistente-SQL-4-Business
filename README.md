@@ -208,7 +208,7 @@ datos lo que significa "ventas" y los nombres de período.
 
 **Ruta medida: Modal (H100).** Requiere `pip install modal`, `modal setup` y, solo para publicar, un
 secreto `huggingface` con un token de escritura (`modal secret create huggingface HF_TOKEN=...`). Cada
-comando clona el repositorio en un ref empujado (`--ref`, por defecto `deliverable4`) y deja los
+comando clona el repositorio en un ref empujado (`--ref`, por defecto `main`) y deja los
 resultados en las mismas rutas de este repositorio:
 
 ```
@@ -221,8 +221,7 @@ Para solo reproducir los resultados no hace falta entrenar: `evaluate` descarga 
 
 **Ruta alternativa: Colab.**
 
-1. Abrir [`notebooks/deliverable4_finetune.ipynb`](https://colab.research.google.com/github/aredhel-jmze/Asistente-SQL-4-Business/blob/deliverable4/notebooks/deliverable4_finetune.ipynb) en Colab con GPU T4
-   (mientras el D4 esté en la rama `deliverable4`; el notebook usa `REF = "deliverable4"`, cambiarlo a `main` tras el merge).
+1. Abrir [`notebooks/deliverable4_finetune.ipynb`](https://colab.research.google.com/github/aredhel-jmze/Asistente-SQL-4-Business/blob/main/notebooks/deliverable4_finetune.ipynb) en Colab con GPU T4
 2. **Datos** (sin GPU): `python scripts/build_planner_data.py`.
 3. **Entrenamiento** (unos 60–80 min): `python scripts/train_planner.py --push-to-hub <usuario>/sql4business-planificador-qlora`.
    Para solo reproducir resultados, saltar este paso: la evaluación descarga el adaptador publicado.
